@@ -387,6 +387,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setting up WRF-infra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-automatic-activation-of-environment-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No automatic activation of environment managers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schedulers-requiring-a-project-or-account-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Schedulers requiring a project or account name
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -423,6 +462,32 @@
     
   
   Compile WRF/WPS/tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./run.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run WPS/WRF/WRF-Chem
 
     
   </span>
@@ -531,6 +596,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setting up WRF-infra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-automatic-activation-of-environment-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No automatic activation of environment managers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schedulers-requiring-a-project-or-account-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Schedulers requiring a project or account name
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -593,9 +697,23 @@
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/WRF-Chem-Polar/WRF-infra.git
 </span></code></pre></div>
 <h2 id="setting-up-wrf-infra">Setting up WRF-infra<a class="headerlink" href="#setting-up-wrf-infra" title="Permanent link">&para;</a></h2>
+<h3 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h3>
 <p>Basic WRF-infra functionality only requires Python 3.</p>
 <p>Additional WRF-infra functionality (eg. some WRF pre-processors) may require additional dependencies. These are listed in <a href="https://github.com/WRF-Chem-Polar/WRF-infra/blob/main/pyproject.toml">pyproject.toml</a>.</p>
-<p>We recommend using <a href="https://mamba.readthedocs.io/en/latest/index.html">mamba or micromamba</a> to install these dependencies from <a href="https://conda-forge.org/">conda-forge</a>.</p>
+<p>Typically, required dependencies are managed in a centralised manner for all users of a given machine; you should not have to install dependencies yourself, unless you are using WRF-infra on an unsupported machine.</p>
+<h3 id="no-automatic-activation-of-environment-managers">No automatic activation of environment managers<a class="headerlink" href="#no-automatic-activation-of-environment-managers" title="Permanent link">&para;</a></h3>
+<p>It is quite likely that WRF-infra will <strong>not</strong> work as intended if you are working in an environment where conda is activated. We therefore recommand to</p>
+<ul>
+<li><strong>not</strong> automatically activate a conda environment in your <code>~/.bashrc</code> file</li>
+<li>deactivate any activated conda environment, if any, before proceeding further</li>
+</ul>
+<p>This also applies to any other "environment manager" such as Nix or Guix. Do not automatically activate any environment manager in your <code>~/.bashrc</code>, unless you know what you are doing.</p>
+<h3 id="schedulers-requiring-a-project-or-account-name">Schedulers requiring a project or account name<a class="headerlink" href="#schedulers-requiring-a-project-or-account-name" title="Permanent link">&para;</a></h3>
+<p>On hosts where the scheduler requires to be provided with a project or account name, you can set a default value:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># In your ~/.bashrc</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">WRFINFRA_PROJECTNAME</span><span class="o">=</span>my-project-name
+</span></code></pre></div>
+<p>The name of the variable should be <code>WRFINFRA_PROJECTNAME</code> whether the host's scheduler expects a <code>project</code> or an <code>account</code> option.</p>
 <h2 id="support-for-multiple-machines">Support for multiple machines<a class="headerlink" href="#support-for-multiple-machines" title="Permanent link">&para;</a></h2>
 <p>WRF-infra currently supports the following machines:</p>
 <ul>

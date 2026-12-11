@@ -16,7 +16,7 @@
         <link rel="prev" href="./infra.html">
       
       
-        <link rel="next" href="./wrfpp.html">
+        <link rel="next" href="./run.html">
       
       
         
@@ -469,6 +469,32 @@
   
   
     <li class="md-nav__item">
+      <a href="./run.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run WPS/WRF/WRF-Chem
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./wrfpp.html" class="md-nav__link">
         
   
@@ -627,15 +653,6 @@
 
 
 <h1 id="compiling-wrf-and-related-tools">Compiling WRF and related tools<a class="headerlink" href="#compiling-wrf-and-related-tools" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>It is quite likely that the installation process described below will <strong>not</strong> work if you are working in an environment where conda is activated. We therefore recommand to</p>
-<ul>
-<li><strong>not</strong> automatically activate a conda environment in your <code>~/.bashrc</code> file</li>
-<li>deactivate any activated conda environment, if any, before proceeding further</li>
-</ul>
-<p>This also applies to any other "environment manager" such as Nix. Do not automatically activate any environment manager in your <code>~/.bashrc</code>, unless you know what you are doing.</p>
-</div>
 <h2 id="compile-wrf">Compile WRF<a class="headerlink" href="#compile-wrf" title="Permanent link">&para;</a></h2>
 <h3 id="basic-usage">Basic usage<a class="headerlink" href="#basic-usage" title="Permanent link">&para;</a></h3>
 <p>Use the <a href="../compile/compile_WRF.py">compile_WRF.py</a> script provided in WRF-infra to download and compile WRF:</p>
@@ -666,21 +683,17 @@
 <p>On some machines, the scheduler requires that a project name (AKA account name, depending on the host) be specified when running a job, which you can do using:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>compile_WRF.py<span class="w"> </span>--scheduler-opt<span class="w"> </span>project<span class="w"> </span><span class="si">${</span><span class="nv">my</span><span class="p">-project-name</span><span class="si">}</span>
 </span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Read about <code>WRFINFRA_PROJECTNAME</code> in section <a href="infra.html">Preparing your environment</a> to avoid having to type this option every time.</p>
+<p>You can still override the <code>WRFINFRA_PROJECTNAME</code> value with <code>--scheduler-opt</code> if needed.</p>
+</div>
 <p>More generally, you can set any scheduler option using the following syntax:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>compile_WRF.py<span class="w"> </span>--scheduler-opt<span class="w"> </span><span class="si">${</span><span class="nv">option</span><span class="p">-name</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">option</span><span class="p">-value</span><span class="si">}</span>
 </span></code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>You can define your project name in your <code>~/.bashrc</code> file:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">WRFINFRA_PROJECTNAME</span><span class="o">=</span>myproject
-</span></code></pre></div>
-<p>in order not to have to type the <code>--scheduler-opt</code> every time at the command-line on plateforms where a project name is required.</p>
-<p>You can still override the <code>WRFINFRA_PROJECTNAME</code> value with <code>--scheduler-opt</code> if needed.</p>
-<p>The name of the variable should be <code>WRFINFRA_PROJECTNAME</code> whether the host's scheduler expects an <code>project</code> or a <code>account</code> option.</p>
-</div>
 <h1 id="compile-wps">Compile WPS<a class="headerlink" href="#compile-wps" title="Permanent link">&para;</a></h1>
 <p>Although it is a pre-processor, WPS needs to be compiled <strong>after</strong> WRF because it depends on it. Use the <a href="https://github.com/WRF-Chem-Polar/WRF-infra/blob/main/compile/compile_WPS.py">compile_WPS.py</a> script to download and compile the latest WPS version:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>compile_WPS.py
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>compile_WPS.py
 </span></code></pre></div>
 <p>Compilation of WPS typically takes one or two minutes. You can verify that compilation was successful by checking for the presence of the following binaries in the installation directory (presence of the actual binaries in the <code>*/src</code> directories and of the simlinks at the root of the directory):</p>
 <ul>
@@ -689,10 +702,10 @@
 <li><code>ungrib.exe -&gt; ungrib/src/ungrib.exe</code></li>
 </ul>
 <p>Just as for WRF, you can use the parameter <code>--destination</code> to specify where WPS should be installed. Additionally, if you installed WRF in a non-default location, you will have to use the option <code>--wrfdir</code> to point to where WRF is installed, for example:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>compile_WPS.py<span class="w"> </span>--destination<span class="o">=</span>/path/to/my/wps<span class="w"> </span>--wrfdir<span class="o">=</span>/path/to/my/wrf
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>compile_WPS.py<span class="w"> </span>--destination<span class="o">=</span>/path/to/my/wps<span class="w"> </span>--wrfdir<span class="o">=</span>/path/to/my/wrf
 </span></code></pre></div>
 <p>Note that patches are required to compile WPS v4.6.0:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python<span class="w"> </span>compile_WPS.py<span class="w"> </span>--commit<span class="w"> </span>v4.6.0<span class="w"> </span>--patches<span class="w"> </span>./patches/WPS/v4.6.0
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>compile_WPS.py<span class="w"> </span>--commit<span class="w"> </span>v4.6.0<span class="w"> </span>--patches<span class="w"> </span>./patches/WPS/v4.6.0
 </span></code></pre></div>
 
 
@@ -750,13 +763,13 @@
         
         
           
-          <a href="./wrfpp.html" class="md-footer__link md-footer__link--next" aria-label="Next: wrfpp">
+          <a href="./run.html" class="md-footer__link md-footer__link--next" aria-label="Next: Run WPS&#x2f;WRF&#x2f;WRF-Chem">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                wrfpp
+                Run WPS/WRF/WRF-Chem
               </div>
             </div>
             <div class="md-footer__button md-icon">
